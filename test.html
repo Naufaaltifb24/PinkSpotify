@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="tunduh.css">
+</head>
+<body>
+    <div class="music-player">
+        <!-- Song Info -->
+        <div class="song-info">
+            <img src="Album1.jpg" alt="Album Cover" id="cover">
+            <div class="text">
+                <h3 id="title">LOOK AT ME</h3>
+                <p id="artist">TWICE</p>
+            </div>
+            <div class="like-btn">
+                <i class="far fa-heart"></i>
+            </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+            <div class="buttons">
+                <button id="shuffle" class="btn"><i class="fas fa-random"></i></button>
+                <button id="prev" class="btn"><i class="fas fa-step-backward"></i></button>
+                <button id="play" class="play-btn"><i class="fas fa-play"></i></button>
+                <button id="next" class="btn"><i class="fas fa-step-forward"></i></button>
+                <button id="repeat" class="btn"><i class="fas fa-redo"></i></button>
+            </div>
+            <div class="progress-area">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <span id="duration">0:00</span>
+            </div>
+            <!-- Hidden Audio Element -->
+            <audio id="audio" src="audio1.mp3"></audio>
+        </div>
+
+        <!-- Volume Controls -->
+        <div class="volume-controls">
+            <button id="playlist" class="btn"><i class="fas fa-list"></i></button>
+            <button id="volume-btn" class="btn"><i class="fas fa-volume-up"></i></button>
+            <div class="volume-bar">
+                <div class="volume-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get DOM Elements
+        const audio = document.getElementById('audio');
+        const playBtn = document.getElementById('play');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const title = document.getElementById('title');
+        const artist = document.getElementById('artist');
+        const cover = document.getElementById('cover');
+        const currentTime = document.getElementById('current-time');
+        const duration = document.getElementById('duration');
+        const progressBar = document.querySelector('.progress-bar');
+        const progress = document.querySelector('.progress');
+        const volumeBtn = document.getElementById('volume-btn');
+        const volumeBar = document.querySelector('.volume-bar');
+        const volumeProgress = document.querySelector('.volume-progress');
+
+        // Song List
+        const songs = [
+            {
+                title: 'LOOK AT ME',
+                artist: 'TWICE',
+                cover: 'Album1.jpg',
+                path: 'audio1.mp3'
+            },
+            {
+                title: 'Song Two',
+                artist: 'Artist Two',
+                cover: 'cover2.jpg',
+                path: 'song2.mp3'
+            }
+            // Add more songs here
+        ];
+
+        // Current Song Index
+        let songIndex = 0;
+
+        // Initially load song
+        loadSong(songs[songIndex]);
+
+        // Load Song Function
+        function loadSong(song) {
+            title.textContent = song.title;
+            artist.textContent = song.artist;
+            cover.src = song.cover;
+            audio.src = song.path;
+        }
+
+        // Play/Pause Function
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        }
+
+        // Update Progress Bar
+        function updateProgress(e) {
+            const { duration: audioDuration, currentTime: audioTime } = e.srcElement;
+            const progressPercent = (audioTime / audioDuration) * 100;
+            progress.style.width = `${progressPercent}%`;
+
+            // Update time displays
+            const durationMinutes = Math.floor(audioDuration / 60);
+            const durationSeconds = Math.floor(audioDuration % 60);
+            const currentMinutes = Math.floor(audioTime / 60);
+            const currentSeconds = Math.floor(audioTime % 60);
+
+            duration.textContent = `${durationMinutes}:${durationSeconds.toString().padStart(2, '0')}`;
+            currentTime.textContent = `${currentMinutes}:${currentSeconds.toString().padStart(2, '0')}`;
+        }
+
+        // Set Progress Bar
+        function setProgress(e) {
+            const width = this.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        // Volume Control
+        function setVolume(e) {
+            const width = volumeBar.clientWidth;
+            const clickX = e.offsetX;
+            const volume = clickX / width;
+            audio.volume = volume;
+            volumeProgress.style.width = `${volume * 100}%`;
+            
+            // Update volume icon
+            if (volume === 0) {
+                volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else if (volume < 0.5) {
+                volumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+            } else {
+                volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+        }
+
+        // Event Listeners
+        playBtn.addEventListener('click', togglePlay);
+        audio.addEventListener('timeupdate', updateProgress);
+        progressBar.addEventListener('click', setProgress);
+        volumeBar.addEventListener('click', setVolume);
+
+        prevBtn.addEventListener('click', () => {
+            songIndex--;
+            if (songIndex < 0) songIndex = songs.length - 1;
+            loadSong(songs[songIndex]);
+            if (!audio.paused) audio.play();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            songIndex++;
+            if (songIndex > songs.length - 1) songIndex = 0;
+            loadSong(songs[songIndex]);
+            if (!audio.paused) audio.play();
+        });
+
+        // Auto play next song
+        audio.addEventListener('ended', () => {
+            songIndex++;
+            if (songIndex > songs.length - 1) songIndex = 0;
+            loadSong(songs[songIndex]);
+            audio.play();
+        });
+    </script>
+</body>
+</html>

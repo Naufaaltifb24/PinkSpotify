@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Circular', Arial, sans-serif;
+}
+
+body {
+    background: #121212;
+    color: white;
+}
+
+.playlist-container {
+    padding: 24px;
+}
+
+/* Header Section */
+.playlist-header {
+    padding: 40px 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.5));
+}
+
+.header-content {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.header-content img {
+    width: 232px;
+    height: 232px;
+    box-shadow: 0 4px 60px rgba(0,0,0,.5);
+}
+
+.playlist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.playlist-type {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.playlist-info h1 {
+    font-size: 96px;
+    font-weight: 900;
+}
+
+.description {
+    color: #b3b3b3;
+    font-size: 16px;
+}
+
+.playlist-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.spotify-logo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+}
+
+.dot {
+    color: #b3b3b3;
+}
+
+/* Action Buttons */
+.playlist-actions {
+    padding: 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.play-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1db954;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.06);
+}
+
+.like-btn, .more-btn {
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.like-btn:hover, .more-btn:hover {
+    color: white;
+}
+
+/* Songs List */
+.list-header {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 0 16px;
+    color: #b3b3b3;
+}
+
+.header-row, .song-row {
+    display: grid;
+    grid-template-columns: 16px 4fr 3fr 2fr 1fr;
+    padding: 8px 0;
+    align-items: center;
+    font-size: 14px;
+}
+
+.song-row {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.song-row:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.title img {
+    width: 40px;
+    height: 40px;
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.artist {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.album, .date-added {
+    color: #b3b3b3;
+}
+
+/* Recommended Section */
+.recommended {
+    margin-top: 48px;
+}
+
+.recommended h2 {
+    margin-bottom: 24px;
+}
+
+.recommended-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+.recommended-card {
+    background: #181818;
+    padding: 16px;
+    border-radius: 4px;
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.recommended-card:hover {
+    background: #282828;
+}
+
+.recommended-card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.card-info p {
+    color: #b3b3b3;
+    font-size: 14px;
+}
+
+.add-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #1db954;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+}
+
+.recommended-card:hover .add-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .playlist-info h1 {
+        font-size: 48px;
+    }
+
+    .header-content img {
+        width: 192px;
+        height: 192px;
+    }
+
+    .header-row, .song-row {
+        grid-template-columns: 16px 4fr 2fr;
+    }
+
+    .album, .date-added {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .header-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .playlist-stats {
+        justify-content: center;
+    }
+}

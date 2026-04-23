@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Circular', Arial, sans-serif;
+}
+
+body {
+    background: black;
+    color: white;
+}
+
+.main-container {
+    padding: 24px;
+    max-width: 1955px;
+    margin: 0 auto;
+}
+
+
+.greeting {
+    margin-bottom: 40px;
+}
+
+.greeting h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.quick-plays {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 16px;
+}
+
+.play-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    position: relative;
+}
+
+.play-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.play-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 4px;
+    margin-right: 16px;
+}
+
+.play-card span {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.play-card .play-btn {
+    position: absolute;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f8aeff;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+}
+
+.play-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.section {
+    margin-bottom: 40px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 24px;
+}
+
+.show-all {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.show-all:hover {
+    text-decoration: underline;
+}
+
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+.music-card, .artist-card {
+    background: #181818;
+    padding: 16px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+    cursor: pointer;
+}
+
+.music-card:hover, .artist-card:hover {
+    background: #282828;
+}
+
+.card-img {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.card-img img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-img .play-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f8aeff;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+}
+
+.music-card:hover .play-btn,
+.artist-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.music-card h3, .artist-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.music-card p, .artist-card p {
+    font-size: 14px;
+    color: #b3b3b3;
+    line-height: 1.4;
+}
+
+
+.artist-card .card-img img {
+    border-radius: 50%;
+}
+
+/* Hover Efek */
+.play-btn:hover {
+    transform: scale(1.04) !important;
+    background: #f8aeff;
+}
+
+/* Responsive Design kalo ga salah */
+@media (max-width: 768px) {
+    .quick-plays {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section {
+    animation: fadeIn 0.5s ease;
+}
+
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}

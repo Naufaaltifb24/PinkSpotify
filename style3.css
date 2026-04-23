@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Circular', Arial, sans-serif;
+}
+
+body {
+    background: #121212;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+}
+
+.now-playing-bar {
+    background: #181818;
+    border-top: 1px solid #282828;
+    width: 100%;
+    height: 90px;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Song Info Section */
+.now-playing {
+    min-width: 180px;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.now-playing img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-name {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.artist {
+    color: #b3b3b3;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-controls {
+    display: flex;
+    gap: 16px;
+}
+
+/* Player Controls Section */
+.player-controls {
+    max-width: 722px;
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.control-btn {
+    background: transparent;
+    border: none;
+    color: #b3b3b3;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px;
+    transition: color 0.2s ease;
+}
+
+.control-btn:hover {
+    color: #fff;
+}
+
+.play-btn {
+    background: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.06);
+}
+
+.playback-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.current-time, .total-time {
+    color: #b3b3b3;
+    font-size: 12px;
+    min-width: 40px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: #4f4f4f;
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.progress {
+    width: 30%;
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-handle {
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.progress-bar:hover .progress-handle {
+    opacity: 1;
+}
+
+/* Extra Controls Section */
+.extra-controls {
+    min-width: 180px;
+    width: 30%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    width: 125px;
+    gap: 8px;
+}
+
+.volume-bar {
+    flex: 1;
+    height: 4px;
+    background: #4f4f4f;
+    border-radius: 2px;
+    position: relative;
+    cursor: pointer;
+}
+
+.volume-progress {
+    width: 70%;
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+}
+
+.volume-handle {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    right: 30%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.volume-bar:hover .volume-handle {
+    opacity: 1;
+}
+
+/* Hover Effects */
+.progress-bar:hover .progress,
+.volume-bar:hover .volume-progress {
+    background: #1db954;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .now-playing-bar {
+        padding: 0 8px;
+    }
+
+    .song-controls, .extra-controls {
+        display: none;
+    }
+
+    .player-controls {
+        width: 60%;
+    }
+}
+
+@media (max-width: 576px) {
+    .now-playing img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .control-buttons {
+        gap: 8px;
+    }
+}
